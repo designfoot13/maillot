@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créateur de Maillots</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .panel {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .panel input,
+        .panel select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+        }
+
+        .jersey {
+            width: 300px;
+            height: 400px;
+            border-radius: 20px;
+            position: relative;
+            margin: auto;
+            transition: 0.3s;
+            background: linear-gradient(135deg,#0044ff,#001a66);
+        }
+
+        .team-name {
+            position: absolute;
+            top: 80px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .sponsor {
+            position: absolute;
+            top: 180px;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎨 Créateur de Maillots</h1>
+
+<div class="container">
+
+    <div class="panel">
+        <h2>Personnalisation</h2>
+
+        <label>Nom de l'équipe</label>
+        <input type="text" id="teamInput" placeholder="Mon Club">
+
+        <label>Sponsor</label>
+        <input type="text" id="sponsorInput" placeholder="Mon Sponsor">
+
+        <label>Design du maillot</label>
+        <select id="designSelect">
+            <option value="blue">Bleu</option>
+            <option value="red">Rouge</option>
+            <option value="green">Vert</option>
+            <option value="black">Noir</option>
+        </select>
+
+        <label>Importer un logo</label>
+        <input type="file" id="logoUpload" accept="image/*">
+    </div>
+
+    <div class="panel">
+        <h2>Aperçu</h2>
+
+        <div class="jersey" id="jersey">
+            <img id="logoPreview" class="logo" src="" alt="">
+            <div class="team-name" id="teamName">MON CLUB</div>
+            <div class="sponsor" id="sponsorName">SPONSOR</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const teamInput = document.getElementById("teamInput");
+const sponsorInput = document.getElementById("sponsorInput");
+const designSelect = document.getElementById("designSelect");
+
+teamInput.addEventListener("input", () => {
+    document.getElementById("teamName").textContent =
+        teamInput.value || "MON CLUB";
+});
+
+sponsorInput.addEventListener("input", () => {
+    document.getElementById("sponsorName").textContent =
+        sponsorInput.value || "SPONSOR";
+});
+
+designSelect.addEventListener("change", () => {
+
+    const jersey = document.getElementById("jersey");
+
+    switch(designSelect.value) {
+
+        case "red":
+            jersey.style.background =
+                "linear-gradient(135deg,#ff0000,#660000)";
+            break;
+
+        case "green":
+            jersey.style.background =
+                "linear-gradient(135deg,#00cc66,#006633)";
+            break;
+
+        case "black":
+            jersey.style.background =
+                "linear-gradient(135deg,#333,#000)";
+            break;
+
+        default:
+            jersey.style.background =
+                "linear-gradient(135deg,#0044ff,#001a66)";
+    }
+});
+
+document.getElementById("logoUpload")
+.addEventListener("change", function(e){
+
+    const file = e.target.files[0];
+
+    if(file){
+        const reader = new FileReader();
+
+        reader.onload = function(event){
+            document.getElementById("logoPreview").src =
+                event.target.result;
+        }
+
+        reader.readAsDataURL(file);
+    }
+});
+
+</script>
+
+</body>
+</html>
